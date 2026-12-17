@@ -1,0 +1,11 @@
+authorized: true
+rate_limit_rps: 2
+in_scope:
+  - localhost
+  - scanme.nmap.org
+  - *.scanme.nmap.org
+  - ui-added.example
+  - offline-fallback.example
+out_of_scope:
+  - example.com
+  - google.com

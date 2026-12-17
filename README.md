@@ -1,19 +1,29 @@
-# ReconForge OS — UI prototype (React)
+# ReconForge OS — prototype (React UI + Go backend)
 
 A React + Vite + Tailwind port of the 10 Stitch-generated ReconForge OS
 pages, wired together as a single-page app with a shared motion layer
-(scroll reveals, decision pulses, counters, cross-page view transitions)
-and routed navigation instead of 10 standalone HTML files.
+(scroll reveals, decision pulses, counters, cross-page view transitions),
+plus a real Go backend (`backend/`) exposing the actual scope-lock gate
+logic over HTTP — not just a frontend mockup.
 
 ## Run it
 
+Two processes, both optional independently — the frontend works with or
+without the backend running (see "Backend" below):
+
 ```bash
+# Terminal 1 — backend (optional but makes Scope Lock / Audit Log real)
+cd backend
+go run ./cmd/server
+
+# Terminal 2 — frontend
 npm install
 npm run dev
 ```
 
-Open the printed localhost URL. The floating dock in the bottom-right
-corner links every page; navigating through it uses the native [View
+Open the printed localhost URL (usually `http://localhost:5173`). The
+small "Pages" pill in the top-right corner opens a dropdown to jump
+between all 10 pages; navigating through it uses the native [View
 Transitions API](https://developer.chrome.com/docs/web-platform/view-transitions/)
 where the browser supports it, with a silent fallback otherwise.
 
@@ -21,6 +31,24 @@ where the browser supports it, with a silent fallback otherwise.
 npm run build     # production build -> dist/
 npm run preview   # serve the production build locally
 ```
+
+## Backend
+
+`backend/` is a small Go module (see `backend/README.md`) built on the
+same `internal/scope` / `internal/gate` / `internal/audit` packages used
+by the original CLI demo (`backend/cmd/demo`). `backend/cmd/server`
+exposes it over HTTP:
+
+- **Scope Lock page** — the in-scope/out-of-scope lists, and the "Live
+  Scope Check" panel, are real: adding or removing a rule rewrites
+  `backend/scope.yaml` on disk, and the check panel calls the actual
+  `Gate.CheckOnly` evaluation.
+- **Audit Log page** — polls `backend/audit.jsonl` (the same file the
+  gate itself writes to) and shows a "LIVE" badge when connected.
+
+If the backend isn't running, both pages fall back to local-only mock
+behavior automatically (with an "offline" badge) — nothing breaks, it
+just stops being backed by real state until you start `cmd/server`.
 
 ## How this was built
 

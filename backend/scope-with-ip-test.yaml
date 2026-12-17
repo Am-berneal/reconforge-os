@@ -1,0 +1,13 @@
+# Demonstrates the resolved-IP check specifically: "localhost" is
+# explicitly in_scope by NAME, but its resolved IP falls inside an
+# out_of_scope CIDR block — the gate must still block it, proving the
+# check looks at the real destination, not just the hostname string.
+
+authorized: true
+rate_limit_rps: 2
+
+in_scope:
+  - localhost
+
+out_of_scope:
+  - 127.0.0.0/8

@@ -181,6 +181,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[16px]" aria-hidden="true">info</span>
           <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">Append-only log — not cryptographically signed</span>
+          <span id="audit-source-badge" class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">connecting&hellip;</span>
         </div>
         <span id="line-counter" class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">10 lines</span>
       </div>
@@ -278,6 +279,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      var API_BASE = (window.RECONFORGE_API_BASE || 'http://localhost:8787');
       var activeFilter = 'all';
       var feed = document.getElementById('log-feed');
       var viewport = document.getElementById('log-viewport');
@@ -320,34 +322,118 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      function appendLogLine() {
-        var item = streamTemplates[streamIndex % streamTemplates.length];
-        streamIndex++;
-        var now = new Date().toISOString();
-        var isAllowed = item.status === 'allowed';
-        var pillClasses = isAllowed
+      function appendRow(timestamp, target, ip, allowed, reason) {
+        var status = allowed ? 'allowed' : 'blocked';
+        var pillClasses = allowed
           ? 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container'
           : 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
 
         var row = document.createElement('div');
         row.className = 'log-line flex flex-col lg:flex-row lg:items-baseline gap-gutter-sm lg:gap-gutter-md py-1';
-        row.setAttribute('data-status', item.status);
-        if (activeFilter !== 'all' && activeFilter !== item.status) {
+        row.setAttribute('data-status', status);
+        if (activeFilter !== 'all' && activeFilter !== status) {
           row.setAttribute('hidden', '');
         }
         row.innerHTML =
-          '<span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-label">' + now + '</span>' +
-          '<span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface lg:w-64 shrink-0 truncate" data-design-text-token="mono-code">' + item.target + '</span>' +
-          '<span class="font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums lg:w-36 shrink-0" data-design-text-token="mono-code">' + item.ip + '</span>' +
-          '<span class="self-start lg:self-auto font-mono text-mono-label px-2 py-0.5 rounded-full ' + pillClasses + ' shrink-0" data-design-text-token="mono-label">' + (isAllowed ? 'ALLOWED' : 'BLOCKED') + '</span>' +
-          '<span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">' + item.reason + '</span>';
+          '<span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-label">' + timestamp + '</span>' +
+          '<span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface lg:w-64 shrink-0 truncate" data-design-text-token="mono-code">' + target + '</span>' +
+          '<span class="font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums lg:w-36 shrink-0" data-design-text-token="mono-code">' + (ip || '\u2014') + '</span>' +
+          '<span class="self-start lg:self-auto font-mono text-mono-label px-2 py-0.5 rounded-full ' + pillClasses + ' shrink-0" data-design-text-token="mono-label">' + (allowed ? 'ALLOWED' : 'BLOCKED') + '</span>' +
+          '<span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">' + reason + '</span>';
 
         feed.appendChild(row);
         applyFilter();
         viewport.scrollTop = viewport.scrollHeight;
       }
 
-      setInterval(appendLogLine, 2400);
+      function appendLogLine() {
+        var item = streamTemplates[streamIndex % streamTemplates.length];
+        streamIndex++;
+        appendRow(new Date().toISOString(), item.target, item.ip, item.status === 'allowed', item.reason);
+      }
+
+      // Real backend polling. Every decision made anywhere in the app
+      // (e.g. the Scope Lock page's Live Scope Check panel, or the Go
+      // CLI demo run alongside it) lands in the same audit.jsonl file,
+      // so this is a genuine tail -f, not a mock. Falls back to the
+      // simulated stream above only if the backend can't be reached.
+      var API_BASE_URL = API_BASE;
+      var lastSeenTimestamp = null;
+      var usingRealFeed = false;
+      var simInterval = null;
+      var badge = document.getElementById('audit-source-badge');
+
+      function setBadge(live) {
+        if (!badge) return;
+        if (live) {
+          badge.textContent = 'LIVE · tail -f audit.jsonl';
+          badge.className = 'font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+        } else {
+          badge.textContent = 'SIMULATED — backend offline';
+          badge.className = 'font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        }
+      }
+
+      function startSimulatedFeed() {
+        if (simInterval) return;
+        usingRealFeed = false;
+        setBadge(false);
+        simInterval = setInterval(appendLogLine, 2400);
+      }
+
+      function stopSimulatedFeed() {
+        if (simInterval) {
+          clearInterval(simInterval);
+          simInterval = null;
+        }
+      }
+
+      function pollRealAudit() {
+        fetch(API_BASE_URL + '/api/audit?limit=100')
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (entries) {
+            // Backend returns newest-first; we want to append oldest-of-
+            // the-new-batch first so the feed reads top-to-bottom in order.
+            var fresh = entries.filter(function (e) {
+              return !lastSeenTimestamp || e.timestamp > lastSeenTimestamp;
+            });
+            fresh.reverse();
+            if (fresh.length) {
+              if (!usingRealFeed) {
+                // First successful real data — switch over and clear the
+                // placeholder/simulated rows already in the feed.
+                usingRealFeed = true;
+                stopSimulatedFeed();
+                setBadge(true);
+                feed.innerHTML = '';
+              }
+              fresh.forEach(function (e) {
+                appendRow(e.timestamp, e.target, e.resolved_ip, e.allowed, e.reason);
+              });
+              lastSeenTimestamp = fresh[fresh.length - 1].timestamp;
+            } else if (!usingRealFeed && entries.length === 0) {
+              // Backend is up but has no entries yet — that's still "live",
+              // just empty; no need to fall back to the simulation.
+              usingRealFeed = true;
+              stopSimulatedFeed();
+              setBadge(true);
+            }
+          })
+          .catch(function () {
+            if (!usingRealFeed) startSimulatedFeed();
+          });
+      }
+
+      pollRealAudit();
+      setInterval(pollRealAudit, 2000);
+      // Give the first poll a moment to resolve before assuming the
+      // backend is unreachable and falling back to the simulated feed.
+      setTimeout(function () {
+        if (!usingRealFeed) startSimulatedFeed();
+      }, 1200);
     })();
   </script>
 

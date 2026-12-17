@@ -337,6 +337,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
           </div>
+
+          <!-- Live Scope Check Panel: hits the real Go backend's gate,
+               the same code path the Go demo/CLI uses, so this isn't a
+               mockup — a real decision comes back, and it's written to
+               the real audit log that the Audit Log page reads from. -->
+          <div class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Live Scope Check</h2>
+              <span id="check-backend-badge" class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">checking backend&hellip;</span>
+            </div>
+            <form id="check-form" class="flex items-center gap-gutter-sm">
+              <label for="check-input" class="sr-only">Target to check against the live gate</label>
+              <input id="check-input" type="text" placeholder="e.g. localhost or example.com" autocomplete="off"
+                class="flex-1 font-mono text-mono-code px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" />
+              <button type="submit" id="check-submit-btn" class="font-label text-label-md px-3 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">Check</button>
+            </form>
+            <div id="check-result" hidden class="p-gutter-md rounded-md border flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="check-result-verdict" class="font-mono text-mono-label px-2 py-0.5 rounded-full" data-design-text-token="mono-label"></span>
+                <span id="check-result-ip" class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label"></span>
+              </div>
+              <span id="check-result-reason" class="font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code"></span>
+            </div>
+          </div>
         </aside>
       </div>
 
@@ -356,6 +380,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       var targetPattern = /^(\*\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$|^(\d{1,3}\.){3}\d{1,3}(\/([0-9]|[12][0-9]|3[0-2]))?$/;
+
+      // Real backend (cmd/server in reconforge-safe-mode) — the same
+      // scope.Evaluate/Gate code the Go demo and unit tests use, exposed
+      // over HTTP so this page can call something real instead of only
+      // editing its own DOM. If the backend isn't running, every call
+      // below falls back to local-only behavior (same as before) rather
+      // than breaking the page.
+      var API_BASE = (window.RECONFORGE_API_BASE || 'http://localhost:8787');
+      var backendLive = false;
+
+      function apiFetch(path, opts) {
+        return fetch(API_BASE + path, opts).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
+      }
 
       var isAuthorized = true;
       var isConfigValid = true;
@@ -410,19 +450,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
+      var IN_BADGE = 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+      var OUT_BADGE = 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+
+      function buildLi(val, listTag, badgeLabel, badgeClasses) {
+        var li = document.createElement('li');
+        li.className = 'px-3 py-2.5 flex items-center justify-between gap-gutter-sm';
+        li.dataset.list = listTag;
+        li.innerHTML =
+          '<span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-code"></span>' +
+          '<div class="flex items-center gap-gutter-sm shrink-0">' +
+          '<span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm ' + badgeClasses + '" data-design-text-token="mono-label">' + badgeLabel + '</span>' +
+          '<button type="button" class="remove-target p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change ease-state-change" aria-label="Remove target">' +
+          '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>' +
+          '</button></div>';
+        li.querySelector('span').textContent = val;
+        li.querySelector('button').setAttribute('aria-label', 'Remove ' + val);
+        return li;
+      }
+
       function bindRemoveButtons(root) {
         root.querySelectorAll('.remove-target').forEach(function (btn) {
           if (btn.dataset.bound) return;
           btn.dataset.bound = '1';
           btn.addEventListener('click', function () {
             var li = btn.closest('li');
-            if (li) li.remove();
-            updateCountsAndState();
+            if (!li) return;
+            var val = li.querySelector('span').textContent;
+            var listTag = li.dataset.list || 'in';
+
+            if (backendLive) {
+              apiFetch('/api/scope/rules', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ list: listTag, value: val })
+              }).then(renderFromScope).catch(function () {
+                markBackendOffline();
+                li.remove();
+                updateCountsAndState();
+              });
+            } else {
+              li.remove();
+              updateCountsAndState();
+            }
           });
         });
       }
 
-      function setupForm(formId, inputId, errorId, listEl, badgeLabel, badgeClasses) {
+      // Rebuilds both lists from the backend's current scope.yaml — used
+      // after every successful add/remove/load, so the UI always shows
+      // exactly what's actually persisted on disk, not a locally-guessed
+      // copy of it.
+      function renderFromScope(data) {
+        backendLive = true;
+        markBackendBadge(true);
+        inScopeList.innerHTML = '';
+        (data.inScope || []).forEach(function (val) {
+          inScopeList.appendChild(buildLi(val, 'in', 'ALLOW', IN_BADGE));
+        });
+        outScopeList.innerHTML = '';
+        (data.outOfScope || []).forEach(function (val) {
+          outScopeList.appendChild(buildLi(val, 'out', 'DENY', OUT_BADGE));
+        });
+        bindRemoveButtons(inScopeList);
+        bindRemoveButtons(outScopeList);
+        isAuthorized = !!data.authorized;
+        isConfigValid = !!data.loaded;
+        updateCountsAndState();
+      }
+
+      function markBackendBadge(live) {
+        var badge = document.getElementById('check-backend-badge');
+        if (!badge) return;
+        if (live) {
+          badge.textContent = 'LIVE · reconforge-safe-mode API';
+          badge.className = 'font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+        } else {
+          badge.textContent = 'offline — run cmd/server (demo data shown)';
+          badge.className = 'font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+        }
+      }
+
+      function markBackendOffline() {
+        backendLive = false;
+        markBackendBadge(false);
+      }
+
+      function setupForm(formId, inputId, errorId, listEl, listTag, badgeLabel, badgeClasses) {
         var form = document.getElementById(formId);
         var input = document.getElementById(inputId);
         var error = document.getElementById(errorId);
@@ -436,42 +550,89 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
           error.setAttribute('hidden', '');
 
-          var li = document.createElement('li');
-          li.className = 'px-3 py-2.5 flex items-center justify-between gap-gutter-sm';
-          li.innerHTML =
-            '<span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-code"></span>' +
-            '<div class="flex items-center gap-gutter-sm shrink-0">' +
-            '<span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm ' + badgeClasses + '" data-design-text-token="mono-label">' + badgeLabel + '</span>' +
-            '<button type="button" class="remove-target p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change ease-state-change" aria-label="Remove target">' +
-            '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>' +
-            '</button></div>';
-          li.querySelector('span').textContent = val;
-          listEl.appendChild(li);
-          bindRemoveButtons(li);
-          input.value = '';
-          updateCountsAndState();
+          if (backendLive) {
+            apiFetch('/api/scope/rules', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ list: listTag, value: val })
+            }).then(function (data) {
+              renderFromScope(data);
+              input.value = '';
+            }).catch(function () {
+              markBackendOffline();
+              listEl.appendChild(buildLi(val, listTag, badgeLabel, badgeClasses));
+              bindRemoveButtons(listEl);
+              input.value = '';
+              updateCountsAndState();
+            });
+          } else {
+            listEl.appendChild(buildLi(val, listTag, badgeLabel, badgeClasses));
+            bindRemoveButtons(listEl);
+            input.value = '';
+            updateCountsAndState();
+          }
         });
       }
 
-      setupForm(
-        'in-scope-form',
-        'in-scope-input',
-        'in-scope-error',
-        inScopeList,
-        'ALLOW',
-        'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container'
-      );
-
-      setupForm(
-        'out-scope-form',
-        'out-scope-input',
-        'out-scope-error',
-        outScopeList,
-        'DENY',
-        'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container'
-      );
+      setupForm('in-scope-form', 'in-scope-input', 'in-scope-error', inScopeList, 'in', 'ALLOW', IN_BADGE);
+      setupForm('out-scope-form', 'out-scope-input', 'out-scope-error', outScopeList, 'out', 'DENY', OUT_BADGE);
 
       bindRemoveButtons(document);
+
+      // Initial load: pull the real scope from the backend. If it's not
+      // running, the hardcoded demo rows already in the HTML stay as-is
+      // and every action above degrades to local-only editing.
+      apiFetch('/api/scope').then(renderFromScope).catch(markBackendOffline);
+
+      // Live Scope Check panel — a real POST to the gate's evaluation
+      // path. Every result here is also a genuine new line in the Go
+      // backend's audit.jsonl, which the Audit Log page polls.
+      (function setupCheckForm() {
+        var form = document.getElementById('check-form');
+        var input = document.getElementById('check-input');
+        var btn = document.getElementById('check-submit-btn');
+        var result = document.getElementById('check-result');
+        var verdictEl = document.getElementById('check-result-verdict');
+        var ipEl = document.getElementById('check-result-ip');
+        var reasonEl = document.getElementById('check-result-reason');
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var target = input.value.trim();
+          if (!target) return;
+          btn.disabled = true;
+          apiFetch('/api/scope/check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ target: target })
+          }).then(function (data) {
+            backendLive = true;
+            markBackendBadge(true);
+            result.hidden = false;
+            result.className = 'p-gutter-md rounded-md border flex flex-col gap-1 ' +
+              (data.allowed
+                ? 'border-light-success dark:border-dark-success bg-light-success-container dark:bg-dark-success-container'
+                : 'border-light-error dark:border-dark-error bg-light-error-container dark:bg-dark-error-container');
+            verdictEl.textContent = data.allowed ? 'ALLOWED' : 'BLOCKED';
+            verdictEl.className = 'font-mono text-mono-label px-2 py-0.5 rounded-full ' +
+              (data.allowed
+                ? 'text-light-on-success-container dark:text-dark-on-success-container bg-light-success dark:bg-dark-success'
+                : 'text-light-on-error-container dark:text-dark-on-error-container bg-light-error dark:bg-dark-error');
+            ipEl.textContent = data.resolvedIp ? ('resolved ' + data.resolvedIp) : '';
+            reasonEl.textContent = data.reason;
+          }).catch(function () {
+            markBackendOffline();
+            result.hidden = false;
+            result.className = 'p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1';
+            verdictEl.textContent = 'UNAVAILABLE';
+            verdictEl.className = 'font-mono text-mono-label px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant';
+            ipEl.textContent = '';
+            reasonEl.textContent = 'Backend not reachable at ' + API_BASE + ' — start it with: go run ./cmd/server';
+          }).finally(function () {
+            btn.disabled = false;
+          });
+        });
+      })();
 
       toggleAuthBtn.addEventListener('click', function () {
         isAuthorized = !isAuthorized;

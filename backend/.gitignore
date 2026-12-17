@@ -1,0 +1,4 @@
+audit.jsonl
+audit.log.jsonl
+scope.yaml.tmp
+*.tmp

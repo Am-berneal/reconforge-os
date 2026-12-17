@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReconForge OS — Scan Receipt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006877',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22D3EE',
+        'light-on-primary-container': '#005763',
+        'light-secondary': '#33656F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8EBF7',
+        'light-on-secondary-container': '#3A6B76',
+        'light-tertiary': '#835400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFB13B',
+        'light-on-tertiary-container': '#6E4600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4EED0',
+        'light-on-success-container': '#072711',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B29',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9EC',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E4E7FB',
+        'light-surface-container-highest': '#DEE2F5',
+        'light-on-surface': '#161B29',
+        'light-surface-variant': '#D7E5E9',
+        'light-on-surface-variant': '#3C494C',
+        'light-outline': '#6C797D',
+        'light-outline-variant': '#BBC9CD',
+        'light-inverse-surface': '#2B303E',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#2FD9F4',
+        'dark-primary': '#8AEBFF',
+        'dark-on-primary': '#00363E',
+        'dark-primary-container': '#22D3EE',
+        'dark-on-primary-container': '#005763',
+        'dark-secondary': '#9DCFDA',
+        'dark-on-secondary': '#00363E',
+        'dark-secondary-container': '#1B5059',
+        'dark-on-secondary-container': '#8FC0CC',
+        'dark-tertiary': '#FFD6A3',
+        'dark-on-tertiary': '#462B00',
+        'dark-tertiary-container': '#FFB13B',
+        'dark-on-tertiary-container': '#6E4600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#6DD58C',
+        'dark-on-success': '#003919',
+        'dark-success-container': '#0F5223',
+        'dark-on-success-container': '#C4EED0',
+        'dark-background': '#0E1320',
+        'dark-on-background': '#DEE2F5',
+        'dark-surface': '#0E1320',
+        'dark-surface-dim': '#0E1320',
+        'dark-surface-bright': '#343948',
+        'dark-surface-container-lowest': '#090E1B',
+        'dark-surface-container-low': '#161B29',
+        'dark-surface-container': '#1A1F2D',
+        'dark-surface-container-high': '#252A38',
+        'dark-surface-container-highest': '#303443',
+        'dark-on-surface': '#DEE2F5',
+        'dark-surface-variant': '#3C494C',
+        'dark-on-surface-variant': '#BBC9CD',
+        'dark-outline': '#859397',
+        'dark-outline-variant': '#3C494C',
+        'dark-inverse-surface': '#DEE2F5',
+        'dark-inverse-on-surface': '#2B303E',
+        'dark-inverse-primary': '#006877',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-metric': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'mono-metric-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-code': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-label': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;family=Recursive:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0">
+      <div class="max-w-4xl mx-auto px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="/logo.webp" alt="ReconForge OS" data-rf-brand-icon class="h-5 w-5 rounded-[4px] object-cover shrink-0" />
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ReconForge OS</span>
+          <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">/</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Scan Receipt</span>
+        </div>
+
+        <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">RECEIPT #RF-2026-1216-0842</span>
+      </div>
+    </header>
+
+    <!-- Centered Document / Invoice-Style Receipt -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <article class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+        <!-- Receipt Header -->
+        <header class="p-gutter-lg md:p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-label text-light-primary dark:text-dark-primary" data-design-text-token="mono-label">SCOPE COMPLIANCE RECEIPT</span>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Execution &amp; Scope Attestation</h1>
+            <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">Engagement: acme-q4-2026 · Issued by ReconForge OS v2.4.0</span>
+          </div>
+
+          <!-- Prominent Export CTA -->
+          <button id="export-receipt-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="self-start sm:self-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg">Export as signed receipt</span>
+          </button>
+        </header>
+
+        <!-- Part 1: "What we claim" — Execution Summary (Invoice Line Items) -->
+        <section aria-label="Execution summary" class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">01 · EXECUTION SUMMARY (CLAIMED TELEMETRY)</h2>
+            <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">SAFE_MODE=1</span>
+          </div>
+
+          <dl class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Scan ID</dt>
+              <dd class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-code">rf_scan_01J9K8M2P4Q7R9T1V3W5</dd>
+            </div>
+
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Target</dt>
+              <dd class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-code">prod-edge.acme.corp</dd>
+            </div>
+
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Start time</dt>
+              <dd class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">2026-12-16 18:10:12 UTC</dd>
+            </div>
+
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">End time</dt>
+              <dd class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">2026-12-16 18:14:25 UTC</dd>
+            </div>
+
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Total requests made</dt>
+              <dd class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">48,912</dd>
+            </div>
+
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Out-of-scope attempts blocked</dt>
+              <dd class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">14 blocked</span>
+                <span class="font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="mono-label">0 LEAKS</span>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Part 2: Clear Visual Separation — "The hash that proves it" -->
+        <section aria-label="Cryptographic verification hashes" class="px-gutter-lg md:px-gutter-xl pb-gutter-lg md:pb-gutter-xl">
+          <div class="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-3">
+              <h2 class="font-mono text-mono-label text-light-primary dark:text-dark-primary" data-design-text-token="mono-label">02 · CRYPTOGRAPHIC PROOF (VERIFIABLE DIGESTS)</h2>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">SHA-256 / Ed25519</span>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Scope file hash (scope.signed.yaml)</dt>
+                <dd class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface break-all" data-design-text-token="mono-label">sha256:a4f91c28e7b03d194f6a2c8e1d0b5a7c9e3f1a2b4c6d8e0f1a3b5c7d9e1f3a5b</dd>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Full audit log hash (scope-audit.jsonl)</dt>
+                <dd class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface break-all" data-design-text-token="mono-label">sha256:9f4a81c2e09b7d315a8c4e2f6b0d9a1c3e5f7b9d1a3c5e7f9b1d3f5a7c9e1b3d</dd>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Receipt signature (Ed25519)</dt>
+                <dd class="font-mono text-mono-label text-light-primary dark:text-dark-primary break-all" data-design-text-token="mono-label">ed25519:7c2e91a4f08b3d6c1e5a9b2f4d8c0e2a6b4d8f0a2c4e6b8d0f2a4c6e8b0d2f4a</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Inline Signed Receipt Export Drawer (toggled by Export CTA) -->
+        <section id="export-panel" hidden aria-label="Signed receipt payload" class="px-gutter-lg md:px-gutter-xl pb-gutter-lg md:pb-gutter-xl">
+          <div class="p-gutter-md rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-label text-light-primary dark:text-dark-primary" data-design-text-token="mono-label">SIGNED RECEIPT PAYLOAD</span>
+                <div class="inline-flex rounded border border-light-outline-variant dark:border-dark-outline-variant p-0.5">
+                  <button type="button" data-fmt="json" class="fmt-btn px-2 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-mono text-mono-label">JSON</button>
+                  <button type="button" data-fmt="pdf" class="fmt-btn px-2 py-0.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-label">PDF Summary</button>
+                </div>
+              </div>
+              <button id="copy-payload-btn" type="button" class="font-mono text-mono-label text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="mono-label">Copy payload</span>
+              </button>
+            </div>
+            <pre id="payload-preview" class="p-gutter-md rounded bg-light-surface dark:bg-dark-surface font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto">{
+  &#34;receipt_id&#34;: &#34;RF-2026-1216-0842&#34;,
+  &#34;scan_id&#34;: &#34;rf_scan_01J9K8M2P4Q7R9T1V3W5&#34;,
+  &#34;target&#34;: &#34;prod-edge.acme.corp&#34;,
+  &#34;window&#34;: { &#34;start&#34;: &#34;2026-12-16T18:10:12Z&#34;, &#34;end&#34;: &#34;2026-12-16T18:14:25Z&#34; },
+  &#34;requests_made&#34;: 48912,
+  &#34;out_of_scope_blocked&#34;: 14,
+  &#34;scope_hash&#34;: &#34;sha256:a4f91c28e7b03d194f6a2c8e1d0b5a7c9e3f1a2b4c6d8e0f1a3b5c7d9e1f3a5b&#34;,
+  &#34;audit_log_hash&#34;: &#34;sha256:9f4a81c2e09b7d315a8c4e2f6b0d9a1c3e5f7b9d1a3c5e7f9b1d3f5a7c9e1b3d&#34;,
+  &#34;signature&#34;: &#34;ed25519:7c2e91a4f08b3d6c1e5a9b2f4d8c0e2a6b4d8f0a2c4e6b8d0f2a4c6e8b0d2f4a&#34;
+}</pre>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var exportBtn = document.getElementById('export-receipt-btn');
+      var exportPanel = document.getElementById('export-panel');
+      var payloadPreview = document.getElementById('payload-preview');
+      var copyBtn = document.getElementById('copy-payload-btn');
+      var fmtBtns = document.querySelectorAll('.fmt-btn');
+
+      var jsonPayload = payloadPreview.textContent;
+      var pdfPayload = 'RECONFORGE OS — SIGNED COMPLIANCE RECEIPT (#RF-2026-1216-0842)\n' +
+        'Scan ID:   rf_scan_01J9K8M2P4Q7R9T1V3W5\n' +
+        'Target:    prod-edge.acme.corp\n' +
+        'Window:    2026-12-16 18:10:12 UTC -> 2026-12-16 18:14:25 UTC\n' +
+        'Requests:  48,912 total · 14 out-of-scope blocked (0 leaks)\n' +
+        'Scope SHA: sha256:a4f91c28e7b03d194f6a2c8e1d0b5a7c9e3f1a2b4c6d8e0f1a3b5c7d9e1f3a5b\n' +
+        'Log SHA:   sha256:9f4a81c2e09b7d315a8c4e2f6b0d9a1c3e5f7b9d1a3c5e7f9b1d3f5a7c9e1b3d\n' +
+        'Sig:       ed25519:7c2e91a4f08b3d6c1e5a9b2f4d8c0e2a6b4d8f0a2c4e6b8d0f2a4c6e8b0d2f4a';
+
+      exportBtn.addEventListener('click', function () {
+        if (exportPanel.hasAttribute('hidden')) {
+          exportPanel.removeAttribute('hidden');
+        } else {
+          exportPanel.setAttribute('hidden', '');
+        }
+      });
+
+      fmtBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var fmt = btn.getAttribute('data-fmt');
+          fmtBtns.forEach(function (other) {
+            other.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface');
+            other.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          btn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          btn.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          payloadPreview.textContent = fmt === 'pdf' ? pdfPayload : jsonPayload;
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payloadPreview.textContent);
+        }
+        copyBtn.querySelector('span').textContent = 'Copied';
+        setTimeout(function () {
+          copyBtn.querySelector('span').textContent = 'Copy payload';
+        }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>

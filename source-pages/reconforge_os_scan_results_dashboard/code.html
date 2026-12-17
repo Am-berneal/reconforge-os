@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReconForge OS — Scan Results Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006877',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22D3EE',
+        'light-on-primary-container': '#005763',
+        'light-secondary': '#33656F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8EBF7',
+        'light-on-secondary-container': '#3A6B76',
+        'light-tertiary': '#835400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFB13B',
+        'light-on-tertiary-container': '#6E4600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4EED0',
+        'light-on-success-container': '#072711',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B29',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9EC',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E4E7FB',
+        'light-surface-container-highest': '#DEE2F5',
+        'light-on-surface': '#161B29',
+        'light-surface-variant': '#D7E5E9',
+        'light-on-surface-variant': '#3C494C',
+        'light-outline': '#6C797D',
+        'light-outline-variant': '#BBC9CD',
+        'light-inverse-surface': '#2B303E',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#2FD9F4',
+        'dark-primary': '#8AEBFF',
+        'dark-on-primary': '#00363E',
+        'dark-primary-container': '#22D3EE',
+        'dark-on-primary-container': '#005763',
+        'dark-secondary': '#9DCFDA',
+        'dark-on-secondary': '#00363E',
+        'dark-secondary-container': '#1B5059',
+        'dark-on-secondary-container': '#8FC0CC',
+        'dark-tertiary': '#FFD6A3',
+        'dark-on-tertiary': '#462B00',
+        'dark-tertiary-container': '#FFB13B',
+        'dark-on-tertiary-container': '#6E4600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#6DD58C',
+        'dark-on-success': '#003919',
+        'dark-success-container': '#0F5223',
+        'dark-on-success-container': '#C4EED0',
+        'dark-background': '#0E1320',
+        'dark-on-background': '#DEE2F5',
+        'dark-surface': '#0E1320',
+        'dark-surface-dim': '#0E1320',
+        'dark-surface-bright': '#343948',
+        'dark-surface-container-lowest': '#090E1B',
+        'dark-surface-container-low': '#161B29',
+        'dark-surface-container': '#1A1F2D',
+        'dark-surface-container-high': '#252A38',
+        'dark-surface-container-highest': '#303443',
+        'dark-on-surface': '#DEE2F5',
+        'dark-surface-variant': '#3C494C',
+        'dark-on-surface-variant': '#BBC9CD',
+        'dark-outline': '#859397',
+        'dark-outline-variant': '#3C494C',
+        'dark-inverse-surface': '#DEE2F5',
+        'dark-inverse-on-surface': '#2B303E',
+        'dark-inverse-primary': '#006877',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-metric': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'mono-metric-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-code': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-label': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;family=Recursive:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Application Bar -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0">
+      <div class="px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="/logo.webp" alt="ReconForge OS" data-rf-brand-icon class="h-5 w-5 rounded-[4px] object-cover shrink-0" /><span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ReconForge OS</span>
+          <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">/</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Scan Results</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-block font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">scope.signed.yaml</span>
+          <span class="font-mono text-mono-label px-2 py-0.5 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-label">SAFE_MODE=1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Split: Left Sidebar + Main Panel -->
+    <div class="flex-1 flex flex-col lg:flex-row min-w-0">
+      <!-- Left Sidebar: Past Scans -->
+      <aside aria-label="Past scans" class="w-full lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col">
+        <div class="px-gutter-md py-3 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Past Scans</h1>
+          <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">6 runs</span>
+        </div>
+
+        <ul id="scan-list" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li>
+            <button type="button" data-scan-id="scan-1" class="scan-item w-full text-left px-gutter-md py-3 bg-light-surface-container dark:bg-dark-surface-container border-l-2 border-light-primary-container dark:border-dark-primary-container flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-code">prod-edge.acme.corp</span>
+                <span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0" data-design-text-token="mono-label">completed</span>
+              </div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">2026-12-16 18:14 UTC</span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-scan-id="scan-2" class="scan-item w-full text-left px-gutter-md py-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-code">staging-api.acme.corp</span>
+                <span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0" data-design-text-token="mono-label">in-progress</span>
+              </div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">2026-12-16 17:52 UTC</span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-scan-id="scan-3" class="scan-item w-full text-left px-gutter-md py-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-code">payments-gw.acme.corp</span>
+                <span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container shrink-0" data-design-text-token="mono-label">blocked</span>
+              </div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">2026-12-16 16:08 UTC</span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-scan-id="scan-4" class="scan-item w-full text-left px-gutter-md py-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-code">corp-vpn.acme.corp</span>
+                <span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0" data-design-text-token="mono-label">completed</span>
+              </div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">2026-12-16 13:40 UTC</span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-scan-id="scan-5" class="scan-item w-full text-left px-gutter-md py-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-code">dev-k8s.acme.corp</span>
+                <span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0" data-design-text-token="mono-label">completed</span>
+              </div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">2026-12-15 22:19 UTC</span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-scan-id="scan-6" class="scan-item w-full text-left px-gutter-md py-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-code">legacy-mx.acme.corp</span>
+                <span class="font-mono text-mono-label px-1.5 py-0.5 rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container shrink-0" data-design-text-token="mono-label">blocked</span>
+              </div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">2026-12-15 19:05 UTC</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="flex-1 min-w-0 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Summary Bar -->
+        <section aria-label="Scan summary metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Hosts scanned</span>
+            <span id="stat-hosts" class="font-mono text-mono-metric-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-metric-mobile">3,398</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Open ports</span>
+            <span id="stat-ports" class="font-mono text-mono-metric-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-metric-mobile">1,412</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Flagged findings</span>
+            <span id="stat-findings" class="font-mono text-mono-metric-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-metric-mobile">24</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Blocked targets</span>
+            <span id="stat-blocked" class="font-mono text-mono-metric-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-metric-mobile">14</span>
+          </div>
+        </section>
+
+        <!-- Ranked Findings Table -->
+        <section aria-label="Ranked findings" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Ranked Findings</h2>
+              <span id="active-target-label" class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">prod-edge.acme.corp</span>
+            </div>
+            <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">digest sha256:9f4a81c2..e09b</span>
+          </div>
+
+          <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Host</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Port</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Service</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Reason</th>
+                  <th scope="col" class="py-3 px-gutter-sm w-10"><span class="sr-only">Expand</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <!-- Row 1 (Expanded by default) -->
+                <tr class="finding-row cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change" data-target-detail="detail-1" aria-expanded="true" tabindex="0">
+                  <td class="py-3 px-gutter-md align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">198.51.100.42</span>
+                      <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">admin-api.prod-edge.acme.corp</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-code">9901/tcp</td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-code">envoy-admin 1.28</td>
+                  <td class="py-3 px-gutter-md align-top whitespace-nowrap">
+                    <span class="inline-block font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="mono-label">high</span>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Envoy admin interface reachable on public ingress without mTLS client verification.</td>
+                  <td class="py-3 px-gutter-sm align-top text-right">
+                    <span class="expand-icon material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">expand_less</span>
+                  </td>
+                </tr>
+                <tr id="detail-1" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <td colspan="6" class="p-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                        <span class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-label">Rule fired: <span class="text-light-error dark:text-dark-error">RF-RULE-014 · unauth_admin_interface</span> (weight 94.0)</span>
+                        <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">cert sha256:4a91f0d2b8c37e11</span>
+                      </div>
+                      <pre class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto">nmap -sS -sV -p 9901 198.51.100.42
+9901/tcp open  http  Envoy admin HTTP interface (server_info: 1.28.1)
+GET /server_info HTTP/1.1 -&gt; 200 OK (x-envoy-upstream-service-time: 2ms)
+scope_gate: ALLOWED (198.51.100.0/24 in AS64512)</pre>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="finding-row cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change" data-target-detail="detail-2" aria-expanded="false" tabindex="0">
+                  <td class="py-3 px-gutter-md align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">198.51.100.78</span>
+                      <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">metrics.prod-edge.acme.corp</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-code">9090/tcp</td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-code">prometheus 2.51</td>
+                  <td class="py-3 px-gutter-md align-top whitespace-nowrap">
+                    <span class="inline-block font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="mono-label">high</span>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Unauthenticated /metrics endpoint exposes internal cluster pod IPs and build labels.</td>
+                  <td class="py-3 px-gutter-sm align-top text-right">
+                    <span class="expand-icon material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">expand_more</span>
+                  </td>
+                </tr>
+                <tr id="detail-2" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <td colspan="6" class="p-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                        <span class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-label">Rule fired: <span class="text-light-error dark:text-dark-error">RF-RULE-021 · unauth_telemetry_leak</span> (weight 88.5)</span>
+                        <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">http_hash:e712c9a0441f</span>
+                      </div>
+                      <pre class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto">GET /metrics HTTP/1.1 -&gt; 200 OK (content-type: text/plain; version=0.0.4)
+# TYPE go_goroutines gauge -&gt; 418
+scope_gate: ALLOWED (198.51.100.0/24 in AS64512)</pre>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="finding-row cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change" data-target-detail="detail-3" aria-expanded="false" tabindex="0">
+                  <td class="py-3 px-gutter-md align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">203.0.113.19</span>
+                      <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">auth-legacy.prod-edge.acme.corp</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-code">443/tcp</td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-code">nginx 1.24 · TLSv1.1</td>
+                  <td class="py-3 px-gutter-md align-top whitespace-nowrap">
+                    <span class="inline-block font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container" data-design-text-token="mono-label">medium</span>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Deprecated TLS 1.1 cipher suite negotiated during JARM handshake probe.</td>
+                  <td class="py-3 px-gutter-sm align-top text-right">
+                    <span class="expand-icon material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">expand_more</span>
+                  </td>
+                </tr>
+                <tr id="detail-3" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <td colspan="6" class="p-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                        <span class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-label">Rule fired: <span class="text-light-tertiary dark:text-dark-tertiary">RF-RULE-108 · deprecated_tls_protocol</span> (weight 61.0)</span>
+                        <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">jarm:27d40d40d29d40d1dc</span>
+                      </div>
+                      <pre class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto">tls_probe: accepted TLSv1.1 TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+server: nginx/1.24.0
+scope_gate: ALLOWED (203.0.113.0/24 in AS64512)</pre>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="finding-row cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change" data-target-detail="detail-4" aria-expanded="false" tabindex="0">
+                  <td class="py-3 px-gutter-md align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">203.0.113.54</span>
+                      <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">api-v2.prod-edge.acme.corp</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-code">8080/tcp</td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-code">go-http · net/http</td>
+                  <td class="py-3 px-gutter-md align-top whitespace-nowrap">
+                    <span class="inline-block font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container" data-design-text-token="mono-label">medium</span>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">CORS Access-Control-Allow-Origin reflects arbitrary Origin header on /v2/health.</td>
+                  <td class="py-3 px-gutter-sm align-top text-right">
+                    <span class="expand-icon material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">expand_more</span>
+                  </td>
+                </tr>
+                <tr id="detail-4" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <td colspan="6" class="p-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                        <span class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-label">Rule fired: <span class="text-light-tertiary dark:text-dark-tertiary">RF-RULE-119 · permissive_cors_reflection</span> (weight 54.0)</span>
+                        <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">http_hash:19c4b820aa07</span>
+                      </div>
+                      <pre class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto">OPTIONS /v2/health (Origin: https://probe.invalid)
+Access-Control-Allow-Origin: https://probe.invalid
+scope_gate: ALLOWED (203.0.113.0/24 in AS64512)</pre>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="finding-row cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change" data-target-detail="detail-5" aria-expanded="false" tabindex="0">
+                  <td class="py-3 px-gutter-md align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">198.51.100.11</span>
+                      <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">cdn-origin.prod-edge.acme.corp</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-code">22/tcp</td>
+                  <td class="py-3 px-gutter-md align-top font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-code">OpenSSH 9.6p1</td>
+                  <td class="py-3 px-gutter-md align-top whitespace-nowrap">
+                    <span class="inline-block font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">low</span>
+                  </td>
+                  <td class="py-3 px-gutter-md align-top font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Publicly reachable SSH banner; password authentication disabled, Ed25519 key-only.</td>
+                  <td class="py-3 px-gutter-sm align-top text-right">
+                    <span class="expand-icon material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">expand_more</span>
+                  </td>
+                </tr>
+                <tr id="detail-5" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <td colspan="6" class="p-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                        <span class="font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-label">Rule fired: <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">RF-RULE-204 · exposed_ssh_keyonly</span> (weight 18.0)</span>
+                        <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">hostkey:SHA256:8xK9..m2Q</span>
+                      </div>
+                      <pre class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto">SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+ssh-auth-methods: publickey
+scope_gate: ALLOWED (198.51.100.0/24 in AS64512)</pre>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var rows = document.querySelectorAll('.finding-row');
+      rows.forEach(function (row) {
+        function toggleRow() {
+          var detailId = row.getAttribute('data-target-detail');
+          var detailEl = document.getElementById(detailId);
+          var iconEl = row.querySelector('.expand-icon');
+          if (!detailEl) return;
+
+          var isExpanded = row.getAttribute('aria-expanded') === 'true';
+          row.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          if (isExpanded) {
+            detailEl.setAttribute('hidden', '');
+            if (iconEl) iconEl.textContent = 'expand_more';
+          } else {
+            detailEl.removeAttribute('hidden');
+            if (iconEl) iconEl.textContent = 'expand_less';
+          }
+        }
+
+        row.addEventListener('click', toggleRow);
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRow();
+          }
+        });
+      });
+
+      var scanData = {
+        'scan-1': { label: 'prod-edge.acme.corp', hosts: '3,398', ports: '1,412', findings: '24', blocked: '14' },
+        'scan-2': { label: 'staging-api.acme.corp', hosts: '842', ports: '318', findings: '9', blocked: '2' },
+        'scan-3': { label: 'payments-gw.acme.corp', hosts: '0', ports: '0', findings: '0', blocked: '128' },
+        'scan-4': { label: 'corp-vpn.acme.corp', hosts: '124', ports: '46', findings: '3', blocked: '0' },
+        'scan-5': { label: 'dev-k8s.acme.corp', hosts: '1,910', ports: '790', findings: '17', blocked: '6' },
+        'scan-6': { label: 'legacy-mx.acme.corp', hosts: '0', ports: '0', findings: '0', blocked: '41' }
+      };
+
+      var scanItems = document.querySelectorAll('.scan-item');
+      scanItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          var id = item.getAttribute('data-scan-id');
+          var data = scanData[id];
+          if (!data) return;
+
+          scanItems.forEach(function (other) {
+            other.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-l-2', 'border-light-primary-container', 'dark:border-dark-primary-container');
+            other.classList.add('bg-light-surface-container-lowest', 'dark:bg-dark-surface-container-lowest');
+          });
+
+          item.classList.remove('bg-light-surface-container-lowest', 'dark:bg-dark-surface-container-lowest');
+          item.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-l-2', 'border-light-primary-container', 'dark:border-dark-primary-container');
+
+          document.getElementById('active-target-label').textContent = data.label;
+          document.getElementById('stat-hosts').textContent = data.hosts;
+          document.getElementById('stat-ports').textContent = data.ports;
+          document.getElementById('stat-findings').textContent = data.findings;
+          document.getElementById('stat-blocked').textContent = data.blocked;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

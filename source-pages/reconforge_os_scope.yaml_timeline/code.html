@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReconForge OS — scope.yaml Timeline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006877',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22D3EE',
+        'light-on-primary-container': '#005763',
+        'light-secondary': '#33656F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8EBF7',
+        'light-on-secondary-container': '#3A6B76',
+        'light-tertiary': '#835400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFB13B',
+        'light-on-tertiary-container': '#6E4600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4EED0',
+        'light-on-success-container': '#072711',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B29',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9EC',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E4E7FB',
+        'light-surface-container-highest': '#DEE2F5',
+        'light-on-surface': '#161B29',
+        'light-surface-variant': '#D7E5E9',
+        'light-on-surface-variant': '#3C494C',
+        'light-outline': '#6C797D',
+        'light-outline-variant': '#BBC9CD',
+        'light-inverse-surface': '#2B303E',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#2FD9F4',
+        'dark-primary': '#8AEBFF',
+        'dark-on-primary': '#00363E',
+        'dark-primary-container': '#22D3EE',
+        'dark-on-primary-container': '#005763',
+        'dark-secondary': '#9DCFDA',
+        'dark-on-secondary': '#00363E',
+        'dark-secondary-container': '#1B5059',
+        'dark-on-secondary-container': '#8FC0CC',
+        'dark-tertiary': '#FFD6A3',
+        'dark-on-tertiary': '#462B00',
+        'dark-tertiary-container': '#FFB13B',
+        'dark-on-tertiary-container': '#6E4600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#6DD58C',
+        'dark-on-success': '#003919',
+        'dark-success-container': '#0F5223',
+        'dark-on-success-container': '#C4EED0',
+        'dark-background': '#0E1320',
+        'dark-on-background': '#DEE2F5',
+        'dark-surface': '#0E1320',
+        'dark-surface-dim': '#0E1320',
+        'dark-surface-bright': '#343948',
+        'dark-surface-container-lowest': '#090E1B',
+        'dark-surface-container-low': '#161B29',
+        'dark-surface-container': '#1A1F2D',
+        'dark-surface-container-high': '#252A38',
+        'dark-surface-container-highest': '#303443',
+        'dark-on-surface': '#DEE2F5',
+        'dark-surface-variant': '#3C494C',
+        'dark-on-surface-variant': '#BBC9CD',
+        'dark-outline': '#859397',
+        'dark-outline-variant': '#3C494C',
+        'dark-inverse-surface': '#DEE2F5',
+        'dark-inverse-on-surface': '#2B303E',
+        'dark-inverse-primary': '#006877',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-metric': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'mono-metric-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-code': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-label': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;family=Recursive:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="/logo.webp" alt="ReconForge OS" data-rf-brand-icon class="h-5 w-5 rounded-[4px] object-cover shrink-0" />
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ReconForge OS</span>
+          <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">/</span>
+          <span class="font-mono text-mono-code text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code">scope.yaml</span>
+          <span class="hidden md:inline-block font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">· engagement: acme-q4-2026</span>
+        </div>
+
+        <!-- View Mode Toggle: Diff timeline vs Scope at time T -->
+        <div role="group" aria-label="Scope history view mode" class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-0.5 self-start sm:self-auto">
+          <button id="mode-timeline-btn" type="button" class="px-3 py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-mono text-mono-label transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-label">Diff timeline</span>
+          </button>
+          <button id="mode-snapshot-btn" type="button" class="px-3 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-mono-label transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-label">Scope at time T</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- View 1: Git-Log Style Diff Timeline -->
+      <section id="timeline-view" aria-label="Scope change timeline" class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-3">
+          <h1 class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-code">git log -p scope.yaml</h1>
+          <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-label">4 revisions</span>
+        </div>
+
+        <!-- Revision 4 (Latest) -->
+        <article class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-baseline gap-gutter-sm">
+              <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">2026-12-16 18:10:04 UTC</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">rev a4f91c2</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">by marcus.chen@acme.corp (Admin)</span>
+            </div>
+            <button type="button" data-rev="a4f91c2" class="inspect-at-btn self-start sm:self-auto font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:underline">
+              <span data-design-text-token="mono-label">View scope at T</span>
+            </button>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Exclude payments-gw.acme.corp and bastion host before prod-edge sweep.</p>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-code overflow-x-auto">
+            <div class="px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code">  allow:</div>
+            <div class="px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code">    - *.prod-edge.acme.corp</div>
+            <div class="px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code">  deny:</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="mono-code">+   - payments-gw.acme.corp</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container tabular-nums" data-design-text-token="mono-code">+   - 198.51.100.250/32</div>
+          </div>
+        </article>
+
+        <!-- Revision 3 -->
+        <article class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-baseline gap-gutter-sm">
+              <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">2026-12-16 14:22:19 UTC</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">rev 7c30b18</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">by marcus.chen@acme.corp (Admin)</span>
+            </div>
+            <button type="button" data-rev="7c30b18" class="inspect-at-btn self-start sm:self-auto font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:underline">
+              <span data-design-text-token="mono-label">View scope at T</span>
+            </button>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Swap retired staging CIDR for api-v2.acme.corp and 203.0.113.0/24.</p>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-code overflow-x-auto">
+            <div class="px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code">  allow:</div>
+            <div class="px-3 py-1 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container tabular-nums" data-design-text-token="mono-code">-   - 192.0.2.0/24</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container tabular-nums" data-design-text-token="mono-code">+   - 203.0.113.0/24</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="mono-code">+   - api-v2.acme.corp</div>
+          </div>
+        </article>
+
+        <!-- Revision 2 -->
+        <article class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-baseline gap-gutter-sm">
+              <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">2026-12-15 21:05:40 UTC</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">rev 3e19d04</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">by priya.nair@acme.corp (Admin)</span>
+            </div>
+            <button type="button" data-rev="3e19d04" class="inspect-at-btn self-start sm:self-auto font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:underline">
+              <span data-design-text-token="mono-label">View scope at T</span>
+            </button>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Remove legacy-mx.acme.corp after client decommissioned mail relay.</p>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-code overflow-x-auto">
+            <div class="px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-code">  allow:</div>
+            <div class="px-3 py-1 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="mono-code">-   - legacy-mx.acme.corp</div>
+            <div class="px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-code">    - 198.51.100.0/24</div>
+          </div>
+        </article>
+
+        <!-- Revision 1 (Initial) -->
+        <article class="flex flex-col gap-gutter-sm">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-baseline gap-gutter-sm">
+              <span class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-code">2026-12-15 09:00:00 UTC</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">rev 0f82a11</span>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">by priya.nair@acme.corp (Admin)</span>
+            </div>
+            <button type="button" data-rev="0f82a11" class="inspect-at-btn self-start sm:self-auto font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:underline">
+              <span data-design-text-token="mono-label">View scope at T</span>
+            </button>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Initial signed scope.yaml manifest for engagement acme-q4-2026.</p>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-code overflow-x-auto">
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="mono-code">+   - *.prod-edge.acme.corp</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container tabular-nums" data-design-text-token="mono-code">+   - 198.51.100.0/24</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container tabular-nums" data-design-text-token="mono-code">+   - 192.0.2.0/24</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container" data-design-text-token="mono-code">+   - legacy-mx.acme.corp</div>
+            <div class="px-3 py-1 bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container tabular-nums" data-design-text-token="mono-code">+ deny: [10.0.0.0/8]</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- View 2: Point-in-Time Snapshot ("What was in scope at time T") -->
+      <section id="snapshot-view" hidden aria-label="Scope snapshot at time T" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Active Scope at Timestamp T</h2>
+            <p class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">Select a past revision to inspect the exact rules active during a scan.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="time-select" class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">T =</label>
+            <select id="time-select" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-label text-light-on-surface dark:text-dark-on-surface focus:border-light-outline dark:focus:border-dark-outline focus:ring-0">
+              <option value="a4f91c2">2026-12-16 18:10:04 UTC (rev a4f91c2)</option>
+              <option value="7c30b18">2026-12-16 14:22:19 UTC (rev 7c30b18)</option>
+              <option value="3e19d04">2026-12-15 21:05:40 UTC (rev 3e19d04)</option>
+              <option value="0f82a11">2026-12-15 09:00:00 UTC (rev 0f82a11)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span id="snap-meta" data-design-text-token="mono-label">Active at 2026-12-16 18:10:04 UTC · Author: marcus.chen@acme.corp</span>
+            <span id="snap-rev" data-design-text-token="mono-label">rev a4f91c2</span>
+          </div>
+
+          <pre id="snap-yaml" class="font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface overflow-x-auto leading-relaxed">engagement: acme-q4-2026
+allow:
+  - *.prod-edge.acme.corp
+  - 198.51.100.0/24
+  - 203.0.113.0/24
+  - api-v2.acme.corp
+deny:
+  - 10.0.0.0/8
+  - payments-gw.acme.corp
+  - 198.51.100.250/32</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var snapshots = {
+        'a4f91c2': {
+          meta: 'Active at 2026-12-16 18:10:04 UTC · Author: marcus.chen@acme.corp',
+          rev: 'rev a4f91c2',
+          yaml: 'engagement: acme-q4-2026\nallow:\n  - *.prod-edge.acme.corp\n  - 198.51.100.0/24\n  - 203.0.113.0/24\n  - api-v2.acme.corp\ndeny:\n  - 10.0.0.0/8\n  - payments-gw.acme.corp\n  - 198.51.100.250/32'
+        },
+        '7c30b18': {
+          meta: 'Active at 2026-12-16 14:22:19 UTC · Author: marcus.chen@acme.corp',
+          rev: 'rev 7c30b18',
+          yaml: 'engagement: acme-q4-2026\nallow:\n  - *.prod-edge.acme.corp\n  - 198.51.100.0/24\n  - 203.0.113.0/24\n  - api-v2.acme.corp\ndeny:\n  - 10.0.0.0/8'
+        },
+        '3e19d04': {
+          meta: 'Active at 2026-12-15 21:05:40 UTC · Author: priya.nair@acme.corp',
+          rev: 'rev 3e19d04',
+          yaml: 'engagement: acme-q4-2026\nallow:\n  - *.prod-edge.acme.corp\n  - 198.51.100.0/24\n  - 192.0.2.0/24\ndeny:\n  - 10.0.0.0/8'
+        },
+        '0f82a11': {
+          meta: 'Active at 2026-12-15 09:00:00 UTC · Author: priya.nair@acme.corp',
+          rev: 'rev 0f82a11',
+          yaml: 'engagement: acme-q4-2026\nallow:\n  - *.prod-edge.acme.corp\n  - 198.51.100.0/24\n  - 192.0.2.0/24\n  - legacy-mx.acme.corp\ndeny:\n  - 10.0.0.0/8'
+        }
+      };
+
+      var timelineView = document.getElementById('timeline-view');
+      var snapshotView = document.getElementById('snapshot-view');
+      var modeTimelineBtn = document.getElementById('mode-timeline-btn');
+      var modeSnapshotBtn = document.getElementById('mode-snapshot-btn');
+      var timeSelect = document.getElementById('time-select');
+      var snapMeta = document.getElementById('snap-meta');
+      var snapRev = document.getElementById('snap-rev');
+      var snapYaml = document.getElementById('snap-yaml');
+
+      function setMode(mode) {
+        if (mode === 'timeline') {
+          timelineView.removeAttribute('hidden');
+          snapshotView.setAttribute('hidden', '');
+          modeTimelineBtn.className = 'px-3 py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-mono text-mono-label transition-colors duration-state-change ease-state-change';
+          modeSnapshotBtn.className = 'px-3 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-mono-label transition-colors duration-state-change ease-state-change';
+        } else {
+          snapshotView.removeAttribute('hidden');
+          timelineView.setAttribute('hidden', '');
+          modeSnapshotBtn.className = 'px-3 py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-mono text-mono-label transition-colors duration-state-change ease-state-change';
+          modeTimelineBtn.className = 'px-3 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-mono-label transition-colors duration-state-change ease-state-change';
+        }
+      }
+
+      function renderSnapshot(rev) {
+        var s = snapshots[rev];
+        if (!s) return;
+        timeSelect.value = rev;
+        snapMeta.textContent = s.meta;
+        snapRev.textContent = s.rev;
+        snapYaml.textContent = s.yaml;
+      }
+
+      modeTimelineBtn.addEventListener('click', function () { setMode('timeline'); });
+      modeSnapshotBtn.addEventListener('click', function () { setMode('snapshot'); });
+      timeSelect.addEventListener('change', function () { renderSnapshot(timeSelect.value); });
+
+      document.querySelectorAll('.inspect-at-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderSnapshot(btn.getAttribute('data-rev'));
+          setMode('snapshot');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

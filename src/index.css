@@ -1,0 +1,400 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Material Symbols sizing fix (from Stitch export) */
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+}
+[hidden] { display: none !important; }
+
+/* ============================================================
+   ReconForge OS — Motion Layer
+   A shared, generic animation/transition system that attaches to
+   the existing Stitch design-system markup via data-component-id,
+   token classes (tabular-nums, mono-metric, etc.) and semantic
+   text content — no markup rewrite required per page.
+
+   Respects the base design system's "mechanical, 120ms" state
+   changes for ordinary hover/focus, and adds a second, opt-in
+   layer of signature motion for entrance, live-data and
+   page-to-page transitions, which is where the differentiation
+   actually lives.
+   ============================================================ */
+
+:root {
+  --rf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --rf-accent: #22d3ee;
+  --rf-accent-bright: #8aebff;
+  --rf-success: #6dd58c;
+  --rf-error: #ffb4ab;
+}
+
+/* ---------- 1. Scroll-reveal (IntersectionObserver driven) ---------- */
+.rf-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 640ms var(--rf-ease-out), transform 640ms var(--rf-ease-out);
+  will-change: opacity, transform;
+}
+.rf-reveal.rf-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- 2. Card spotlight (cursor-tracked radial highlight) ---------- */
+.rf-spotlight {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.rf-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    240px circle at var(--rf-mx, 50%) var(--rf-my, 50%),
+    rgba(34, 211, 238, 0.10),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms var(--rf-ease-out);
+  pointer-events: none;
+}
+.rf-spotlight:hover::before,
+.rf-spotlight:focus-within::before {
+  opacity: 1;
+}
+.rf-spotlight {
+  transition: border-color 200ms var(--rf-ease-out), transform 300ms var(--rf-ease-spring);
+}
+.rf-spotlight:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- 3. Magnetic buttons ---------- */
+.rf-magnetic {
+  transition: transform 220ms var(--rf-ease-spring);
+  will-change: transform;
+}
+
+/* ---------- 4. Status decision pulses (allow / block) ---------- */
+@keyframes rf-pulse-allow {
+  0%   { box-shadow: 0 0 0 0 rgba(109, 213, 140, 0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(109, 213, 140, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(109, 213, 140, 0); }
+}
+@keyframes rf-pulse-block {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(255, 180, 171, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0); }
+}
+@keyframes rf-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-3px); }
+  40%, 60% { transform: translateX(3px); }
+}
+.rf-decision-allow {
+  animation: rf-pulse-allow 900ms var(--rf-ease-out) 1;
+}
+.rf-decision-block {
+  animation: rf-pulse-block 900ms var(--rf-ease-out) 1, rf-shake 420ms ease-in-out 1;
+}
+
+/* ---------- 5. Live log / terminal row entrance ---------- */
+@keyframes rf-row-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+.rf-row-in {
+  animation: rf-row-in 420ms var(--rf-ease-out) both;
+}
+
+/* Blinking terminal caret, appended after a typewriter line finishes */
+@keyframes rf-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.rf-caret::after {
+  content: "\2588";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--rf-accent);
+  animation: rf-caret 1s step-end infinite;
+}
+
+/* ---------- 6. Skeleton shimmer (pre-data loading state) ---------- */
+@keyframes rf-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.rf-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 37%,
+    rgba(255, 255, 255, 0.04) 63%
+  );
+  background-size: 400% 100%;
+  animation: rf-shimmer 1.4s ease-in-out infinite;
+  color: transparent !important;
+  border-radius: 4px;
+}
+
+/* ---------- 7. Nav underline slider ---------- */
+.rf-nav-indicator {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--rf-accent);
+  border-radius: 2px;
+  transition: left 280ms var(--rf-ease-out), width 280ms var(--rf-ease-out), opacity 200ms;
+  opacity: 0;
+  pointer-events: none;
+}
+.rf-nav-indicator.rf-active { opacity: 1; }
+
+/* ---------- 8. Radar sweep ring (wraps the brand mark) ---------- */
+.rf-logo-radar {
+  position: relative;
+  display: inline-flex;
+}
+.rf-logo-radar::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(34, 211, 238, 0.35);
+  animation: rf-spin 7s linear infinite;
+  pointer-events: none;
+}
+.rf-logo-radar::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(34, 211, 238, 0.35),
+    transparent 24%,
+    transparent 100%
+  );
+  animation: rf-spin 2.6s linear infinite;
+  mask: radial-gradient(circle, transparent 62%, black 63%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, black 63%);
+  pointer-events: none;
+}
+@keyframes rf-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-logo-radar::before, .rf-logo-radar::after { animation: none; }
+}
+
+/* ---------- 9. Table row scanline hover ---------- */
+.rf-scan-row {
+  position: relative;
+  transition: background-color 150ms var(--rf-ease-out);
+}
+.rf-scan-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.08), transparent);
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+.rf-scan-row:hover::after {
+  opacity: 1;
+  animation: rf-scan-sweep 900ms ease-out 1;
+}
+@keyframes rf-scan-sweep {
+  from { background-position: 200% 0; }
+  to   { background-position: -40% 0; }
+}
+
+/* ---------- 10. Animated section heading underline draw-in ---------- */
+.rf-underline-draw {
+  position: relative;
+  display: inline-block;
+}
+.rf-underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -4px;
+  height: 2px;
+  background: var(--rf-accent);
+  transition: right 560ms var(--rf-ease-out);
+}
+.rf-reveal.rf-visible .rf-underline-draw::after {
+  right: 0;
+}
+
+/* ---------- 11. Counter number styling (keeps layout stable while animating) ---------- */
+.rf-counting { font-variant-numeric: tabular-nums; }
+
+/* ---------- 12. Cross-document View Transitions (page-to-page) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 420ms var(--rf-ease-out) both rf-vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 420ms var(--rf-ease-out) both rf-vt-in;
+  }
+}
+@keyframes rf-vt-out {
+  to { opacity: 0; transform: translateY(-10px) scale(0.99); }
+}
+@keyframes rf-vt-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+}
+
+/* ---------- 13. Page-switcher: small top-right trigger + dropdown ----------
+   Replaces the old always-open bottom dock. Nothing is permanently
+   floating over page content now — just one small pill in the corner
+   that opens a menu on click and closes itself otherwise. */
+.rf-pageswitch {
+  /* top offset clears every page's header (tallest is h-16 = 64px) with
+     margin to spare, so this never sits on top of each page's own nav
+     links (e.g. the landing page's "docs/cli" link lives in that
+     top-right corner too). */
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 60;
+}
+.rf-pageswitch-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Geist Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #bbc9cd;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(60, 73, 76, 0.6);
+  background: rgba(9, 14, 27, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: color 150ms, border-color 150ms, background-color 150ms, transform 150ms var(--rf-ease-spring);
+}
+.rf-pageswitch-trigger:hover,
+.rf-pageswitch-trigger[aria-expanded="true"] {
+  color: #8aebff;
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.08);
+}
+.rf-pageswitch-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(60, 73, 76, 0.6);
+  background: rgba(9, 14, 27, 0.97);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  animation: rf-pageswitch-in 160ms var(--rf-ease-out) both;
+}
+@keyframes rf-pageswitch-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+.rf-pageswitch-menu a {
+  font-family: "Geist Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #bbc9cd;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: color 150ms, background-color 150ms;
+  white-space: nowrap;
+}
+.rf-pageswitch-menu a:hover {
+  color: #8aebff;
+  background: rgba(34, 211, 238, 0.08);
+}
+.rf-pageswitch-menu a[aria-current="page"] {
+  color: #00363e;
+  background: #22d3ee;
+}
+
+/* ---------- 14. Odometer-safe metric container ---------- */
+[data-design-text-token="mono-metric"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 15. Explicit range-input fill track ----------
+   Driven by the --rf-range-fill custom property (set in JS on every
+   'input' event), so the colored portion of the track always matches
+   the value exactly and in real time, instead of depending only on
+   each browser's native (and inconsistent) accent-color rendering. */
+input[type="range"] {
+  --rf-range-fill: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--rf-accent) 0%,
+    var(--rf-accent) var(--rf-range-fill),
+    rgba(255, 255, 255, 0.12) var(--rf-range-fill),
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rf-accent-bright);
+  border: 2px solid #0b1120;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4);
+  cursor: pointer;
+  transition: transform 150ms var(--rf-ease-spring);
+}
+input[type="range"]::-webkit-slider-thumb:hover,
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--rf-accent);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rf-accent-bright);
+  border: 2px solid #0b1120;
+  cursor: pointer;
+}

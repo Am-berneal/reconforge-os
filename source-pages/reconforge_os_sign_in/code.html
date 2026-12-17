@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReconForge OS — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006877',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22D3EE',
+        'light-on-primary-container': '#005763',
+        'light-secondary': '#33656F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8EBF7',
+        'light-on-secondary-container': '#3A6B76',
+        'light-tertiary': '#835400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFB13B',
+        'light-on-tertiary-container': '#6E4600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4EED0',
+        'light-on-success-container': '#072711',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B29',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9EC',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E4E7FB',
+        'light-surface-container-highest': '#DEE2F5',
+        'light-on-surface': '#161B29',
+        'light-surface-variant': '#D7E5E9',
+        'light-on-surface-variant': '#3C494C',
+        'light-outline': '#6C797D',
+        'light-outline-variant': '#BBC9CD',
+        'light-inverse-surface': '#2B303E',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#2FD9F4',
+        'dark-primary': '#8AEBFF',
+        'dark-on-primary': '#00363E',
+        'dark-primary-container': '#22D3EE',
+        'dark-on-primary-container': '#005763',
+        'dark-secondary': '#9DCFDA',
+        'dark-on-secondary': '#00363E',
+        'dark-secondary-container': '#1B5059',
+        'dark-on-secondary-container': '#8FC0CC',
+        'dark-tertiary': '#FFD6A3',
+        'dark-on-tertiary': '#462B00',
+        'dark-tertiary-container': '#FFB13B',
+        'dark-on-tertiary-container': '#6E4600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#6DD58C',
+        'dark-on-success': '#003919',
+        'dark-success-container': '#0F5223',
+        'dark-on-success-container': '#C4EED0',
+        'dark-background': '#0E1320',
+        'dark-on-background': '#DEE2F5',
+        'dark-surface': '#0E1320',
+        'dark-surface-dim': '#0E1320',
+        'dark-surface-bright': '#343948',
+        'dark-surface-container-lowest': '#090E1B',
+        'dark-surface-container-low': '#161B29',
+        'dark-surface-container': '#1A1F2D',
+        'dark-surface-container-high': '#252A38',
+        'dark-surface-container-highest': '#303443',
+        'dark-on-surface': '#DEE2F5',
+        'dark-surface-variant': '#3C494C',
+        'dark-on-surface-variant': '#BBC9CD',
+        'dark-outline': '#859397',
+        'dark-outline-variant': '#3C494C',
+        'dark-inverse-surface': '#DEE2F5',
+        'dark-inverse-on-surface': '#2B303E',
+        'dark-inverse-primary': '#006877',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-metric': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'mono-metric-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-code': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-label': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;family=Recursive:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <main class="min-h-[1024px] flex flex-col items-center justify-center px-gutter-lg py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+      <!-- Monospace Product Wordmark -->
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <img src="/logo.webp" alt="ReconForge OS" data-rf-brand-icon class="h-7 w-7 rounded-[5px] object-cover shrink-0" /><span class="font-mono text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">RECONFORGE<span class="text-light-primary dark:text-dark-primary">_OS</span></span>
+      </div>
+
+      <!-- Center Auth Card -->
+      <section aria-label="Authentication" class="p-gutter-lg md:p-gutter-xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-lg">
+        <!-- Pre-Login State -->
+        <div id="login-view" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Sign in</h1>
+            <p class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">ENGAGEMENT CONSOLE · AUTHENTICATION REQUIRED</p>
+          </div>
+
+          <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="email-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Email</label>
+              <input id="email-input" type="email" autocomplete="email" value="elena.vance@acme.corp" required class="w-full px-3 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="password-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Password</label>
+              <div class="relative flex items-center">
+                <input id="password-input" type="password" autocomplete="current-password" value="••••••••••••" required class="w-full pl-3 pr-10 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-mono-code text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+                <button id="toggle-pw-btn" type="button" aria-label="Reveal password" class="absolute right-2 p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  <span id="toggle-pw-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">Sign in</span>
+            </button>
+          </form>
+
+          <!-- SSO Option Row -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+              <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">OR</span>
+              <div class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+            </div>
+
+            <button id="sso-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">key</span>
+              <span data-design-text-token="label-lg">Continue with OIDC / SAML SSO</span>
+            </button>
+          </div>
+
+          <!-- Read-Only Account Role Reference (not selectable at login) -->
+          <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">ACCOUNT ROLES (ASSIGNED SERVER-SIDE)</span>
+            <div class="flex flex-col gap-1 font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <p data-design-text-token="mono-label"><span class="text-light-on-surface dark:text-dark-on-surface">Admin</span> — Sets scope and authorization</p>
+              <p data-design-text-token="mono-label"><span class="text-light-on-surface dark:text-dark-on-surface">Operator</span> — Runs scans within approved scope</p>
+              <p data-design-text-token="mono-label"><span class="text-light-on-surface dark:text-dark-on-surface">Viewer</span> — Read-only report access</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Login Authenticated Session State (Read-only role badge tied to account) -->
+        <div id="session-view" hidden class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-label text-light-success dark:text-dark-success" data-design-text-token="mono-label">SESSION VERIFIED</span>
+            <button id="sign-out-btn" type="button" class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:underline">
+              <span data-design-text-token="mono-label">Sign out</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="session-name" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Elena Vance</span>
+                <span id="session-role-badge" class="font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container" data-design-text-token="mono-label">Operator</span>
+              </div>
+            </div>
+            <span id="session-email" class="font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">elena.vance@acme.corp</span>
+            <p id="session-role-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1" data-design-text-token="body-md">Permitted to dispatch and inspect scans within approved scope manifests.</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="mono-label">Role bound to account</span>
+            <span data-design-text-token="mono-label">READ-ONLY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Required Footnote -->
+      <p class="text-center font-mono text-mono-label text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-label">Access is scoped per engagement — ask an Admin for scope changes.</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var pwInput = document.getElementById('password-input');
+      var togglePwBtn = document.getElementById('toggle-pw-btn');
+      var togglePwIcon = document.getElementById('toggle-pw-icon');
+
+      togglePwBtn.addEventListener('click', function () {
+        var isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        togglePwIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePwBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Reveal password');
+      });
+
+      var loginView = document.getElementById('login-view');
+      var sessionView = document.getElementById('session-view');
+      var emailInput = document.getElementById('email-input');
+      var sessionName = document.getElementById('session-name');
+      var sessionEmail = document.getElementById('session-email');
+      var sessionRoleBadge = document.getElementById('session-role-badge');
+      var sessionRoleDesc = document.getElementById('session-role-desc');
+
+      function showSession(email) {
+        var normalized = (email || 'elena.vance@acme.corp').trim().toLowerCase();
+        var role = 'Operator';
+        var desc = 'Permitted to dispatch and inspect scans within approved scope manifests.';
+        var badgeClasses = 'font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container';
+
+        if (normalized.indexOf('admin') === 0) {
+          role = 'Admin';
+          desc = 'Permitted to configure scope manifests, authorization status, and rate limits.';
+          badgeClasses = 'font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container';
+        } else if (normalized.indexOf('viewer') === 0 || normalized.indexOf('client') === 0) {
+          role = 'Viewer';
+          desc = 'Read-only access to ranked findings and exported scan reports.';
+          badgeClasses = 'font-mono text-mono-label px-2 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        }
+
+        var localPart = normalized.split('@')[0] || 'elena.vance';
+        var displayName = localPart.split('.').map(function (p) {
+          return p.charAt(0).toUpperCase() + p.slice(1);
+        }).join(' ');
+
+        sessionName.textContent = displayName;
+        sessionEmail.textContent = normalized;
+        sessionRoleBadge.textContent = role;
+        sessionRoleBadge.className = badgeClasses;
+        sessionRoleDesc.textContent = desc;
+
+        loginView.setAttribute('hidden', '');
+        sessionView.removeAttribute('hidden');
+      }
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        showSession(emailInput.value);
+      });
+
+      document.getElementById('sso-btn').addEventListener('click', function () {
+        showSession(emailInput.value);
+      });
+
+      document.getElementById('sign-out-btn').addEventListener('click', function () {
+        sessionView.setAttribute('hidden', '');
+        loginView.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
